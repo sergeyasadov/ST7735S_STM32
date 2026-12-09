@@ -18,9 +18,9 @@ ARCH_FLAGS = -mcpu=$(CPU) -mthumb $(if $(FPU),-mfpu=$(FPU)) -mfloat-abi=$(FLOAT_
 DEFINES = -D$(DEVICE_DEFINE)
 INCLUDES = -I$(CMSIS_CORE)/CMSIS/Core/Include -I$(CMSIS_DEVICE)/Include
 EXTRA_SOURCES = $(STARTUP) $(SYSTEM)
-CFLAGS = -Os -Wall -Wextra -ffunction-sections -fdata-sections
-CXXFLAGS = -Os -Wall -Wextra -ffunction-sections -fdata-sections -fno-exceptions -fno-rtti
-LDFLAGS = -Wl,--gc-sections -Wl,--print-memory-usage
+CFLAGS = -Os -Wall -Wextra -ffunction-sections -fdata-sections -flto
+CXXFLAGS = -Os -Wall -Wextra -ffunction-sections -fdata-sections -fno-exceptions -fno-rtti -flto
+LDFLAGS = -Wl,--gc-sections -Wl,--print-memory-usage -flto
 LINK_FLAGS = -T$(LINKER_SCRIPT) -Wl,-Map=$(PROJECT_BUILD_DIR)/$(PROJECT_NAME).map
 FLASH_ORIGIN = 0x08000000
 RAM_ORIGIN = 0x20000000
@@ -62,13 +62,15 @@ MICROB_CDB = '$(call MICROB_SQ,$(call MICROB_JSON,$(1)))'
 MICROB_CDB_C = $(CC) $(ARCH_FLAGS) $(DEFINES) -I$(INCLUDE_DIR) $(INCLUDES) $(CFLAGS)
 MICROB_CDB_CXX = $(CXX) $(ARCH_FLAGS) $(DEFINES) -I$(INCLUDE_DIR) $(INCLUDES) $(CXXFLAGS)
 
-vpath %.c $(sort $(dir $(EXTRA_SOURCES)))
+vpath %.c 	$(sort $(dir $(EXTRA_SOURCES)))
 vpath %.cpp $(sort $(dir $(EXTRA_SOURCES)))
-vpath %.s $(sort $(dir $(EXTRA_SOURCES)))
-vpath %.S $(sort $(dir $(EXTRA_SOURCES)))
+vpath %.s 	$(sort $(dir $(EXTRA_SOURCES)))
+vpath %.S 	$(sort $(dir $(EXTRA_SOURCES)))
+
 
 .PHONY: all dirs build size flash clean compile_commands.json
 all: dirs build compile_commands.json
+
 
 dirs:
 	@mkdir -p $(BIN_DIR)

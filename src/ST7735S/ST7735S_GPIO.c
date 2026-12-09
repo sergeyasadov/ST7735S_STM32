@@ -1,9 +1,10 @@
 #include <ST7735S/ST7735S_Config.h>
 #include <ST7735S/ST7735S_GPIO.h>
 
-#include "SPI1.h"
+#include <SPI1.h>
 
 #include <stm32f0xx.h>
+
 
 #define CONTROL_PINS ((1UL << ST7735S_CS_PIN) | (1UL << ST7735S_DC_PIN) \
                     | (1UL << ST7735S_RESET_PIN))

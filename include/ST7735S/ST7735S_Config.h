@@ -12,4 +12,8 @@
 #define ST7735S_BGR      0U
 #define ST7735S_INVERT   0U
 
+#define ST7735S_WIDTH  128U
+#define ST7735S_HEIGHT 160U
+
+
 #endif
