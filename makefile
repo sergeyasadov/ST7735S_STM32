@@ -43,6 +43,7 @@ CMSIS_CORE = libs/cmsisCore
 CMSIS_DEVICE = libs/cmsisDevice
 UPLOAD = st-flash
 MCU = stm32f030c6
+INCLUDE_DIRS = include
 
 PROJECT_BUILD_DIR = $(BUILD_DIR)/$(PROJECT_NAME)
 SRCS = $(wildcard $(SOURCE_DIR)/*.c)
